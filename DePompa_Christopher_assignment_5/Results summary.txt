@@ -1,0 +1,38 @@
+#Promblem definition:
+# We want to predict wether or not a business will go bankrupt based on it financiall data
+#positive class: if bankrupt? has a value of 1
+#The predictions task matters as it can indicate the financial health of a business and 
+#help stakeholders make desicions about investments, and wether on not the company is likley to
+#go bankrupt
+#Are the classs balanced?: no the classes are imbalanced, only 3.2% of the companies went bankrupt
+#primary discrimination metric: auc-roc curve, is good as it is an imbalanced dataset,
+#it measures the ability to distinguish between two classification thresholds
+#probability calibration: brier score, it measure the accuracy of probalistic predictions
+
+
+#obeservation that effects modeling decisions
+#since the data set is imbalanced we will need to use techniques such as oversampling and undersamplingy
+#accuracy is not a great measure as the data is very imbalanced, just guessing not-bankrupt gives high accuracies
+
+Feature B selection
+#I used xgb boost feature selection to pick the top 25 most important features
+25, features were kept
+The feature set keeps things simpler only keeping important features, but ultimatley made the model worse
+
+Important metrics
+Accuracy is not the best as it only cares about getting the right prediction, in an imbalanced dataset accuracy can be high by just predicting the majority class
+Pr-auc and brier score, as well as overfit gap
+Pr-auc is important as it focuses on the positive class as it is rarer and more important to account for and predict
+Brier-score is good as it punishes overconfidence, you need to be careful with it as it can still get predictions wrong without 
+heavily impacting brier score if the model is not super-confident in its prediction
+priscision, recall and overfit
+While usefull precision and recall are heavily influenced by threshold. they only care about right calls and not confidence. 
+F1 is not as usefull as it assumes equal importance of false negative and false postives
+
+Model selection
+The model was selected taking into account pr-auc, brier score and overfit
+the model weighed the pr-auc the most and overfit the least
+a score was assigned based on these metrics and the winner was chosen
+
+Calibration of the final model
+The model performed
